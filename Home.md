@@ -1,5 +1,3 @@
-![demo.gif](demo.gif)
-
 # TUI Compose
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 ![Go Version](https://img.shields.io/github/go-mod/go-version/romanSPB15/tui-compose)
