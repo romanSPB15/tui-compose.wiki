@@ -2,10 +2,8 @@
 
 # TUI Compose
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Latest release](https://img.shields.io/github/v/release/romanSPB15/tui-compose)](https://github.com/romanSPB15/tui-compose/releases)
 ![Go Version](https://img.shields.io/github/go-mod/go-version/romanSPB15/tui-compose)
 [![Go Reference](https://pkg.go.dev/badge/github.com/romanSPB15/tui-compose/v3.svg)](https://pkg.go.dev/github.com/romanSPB15/tui-compose/v3)
-[![README-ENGLISH](https://img.shields.io/badge/README-ENGLISH-blueviolet.svg?style=flat-square)](https://github-com.translate.goog/romanSPB15/tui-compose?_x_tr_sl=ru&_x_tr_tl=en&_x_tr_hl=ru&_x_tr_pto=wapp)  
 ![Go Report Card](https://goreportcard.com/badge/github.com/romanSPB15/tui-compose)
 
 
@@ -34,22 +32,11 @@ func main() {
 }
 ```
 
-## Готовые виджеты
+Этот код:
+- Устанавливает окну терминала заголовок «Моё приложение»(необязательно);
+- Создаёт виджеты `Label` и `Button`, и создаёт контейнер;
+- Устанавливает контейнер как содержимое окна;
+- И запускает рантайм tui-compose.
 
-| Виджет          | Описание                                                    |
-|-----------------|-------------------------------------------------------------|
-| `Label`         | Текстовая метка                                             |
-| `Button`        | Кнопка с обработчиком нажатия                               |
-| `Check`         | Чекбокс                                                     |
-| `TextEntry`     | Текстовое поле ввода                                        |
-| `ColorProgress` | Прогресс бар из цветных блоков                              |
-| `TextProgress`  | Прогресс бар из любых символов                              |
-| `Canvas`        | Холст с 16-цветной псевдографикой                           |
-| `CanvasRGB`     | Холст с RGB-псевдографикой(требуется терминал с True Color) |
-
-
-
-## Установка
-```
-go get -u github.com/romanSPB15/tui-compose/v3
-```
+Чтобы нажать на кнопку, используйте `TAB` для того чтобы переключить на неё фокус, и нажмите `ENTER`.
+Приложение будет закрыто. Но tui-compose поддерживает мышь, так что можно использовать и её.
