@@ -1,8 +1,6 @@
 # TUI Compose
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 ![Go Version](https://img.shields.io/github/go-mod/go-version/romanSPB15/tui-compose)
-[![Go Reference](https://pkg.go.dev/badge/github.com/romanSPB15/tui-compose/v3.svg)](https://pkg.go.dev/github.com/romanSPB15/tui-compose/v3)
-
 
 Легковесный фреймворк для удобной разработки TUI-интерфейсов на Go с поддержкой мыши, готовыми виджетами и автоматической системой фокуса без зависимостей. Идеально подходит для дашбордов, консольных утилит и интерактивных CLI-приложений.
 
