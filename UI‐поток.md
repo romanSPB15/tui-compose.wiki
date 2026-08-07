@@ -20,7 +20,7 @@ func main() {
 			case <-wnd.OnQuit(): // Ctrl+C или wnd.Quit()
 				return
 			case <-time.Tick(time.Second):
-				wnd.Do(func() {
+				wnd.Commit(func() {
 					count.SetText(fmt.Sprint(i))
 					i++
 				})
@@ -49,15 +49,19 @@ import (
 func main() {
 	wnd := tui.NewWindow()
 
-    field := tui.NewInputField(20)
+	field := tui.NewInputField(20).WithPlaceholder("Введите текст")
 
-	entered := tui.NewDynamicLabel("", 10).WithStyle(tui.FrRed)
+	entered := tui.NewDynamicLabel("", 30).WithStyle(tui.FrRed)
 
-    field.OnEnter = entered.SetText // SetText имеет сигнатуру func(string), как и OnEnter
+	field.OnEnter = func(s string) {
+		entered.SetText("Введено: " + s)
+		wnd.Redraw()
+	}
 
 	box := tui.NewVBox(field, entered)
 
 	wnd.SetContent(box)
 	wnd.Run()
 }
+
 ```
