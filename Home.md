@@ -8,30 +8,49 @@
 ```go
 package main
 
-import "github.com/romanSPB15/tui-compose/v3"
+import (
+	"strconv"
+
+	"github.com/romanSPB15/tui-compose/v3"
+)
 
 func main() {
-    wnd := tui.NewWindow()
-    wnd.SetTitle("Моё приложение")
+	wnd := tui.NewWindow()
+	wnd.SetTitle("Моё приложение")
 
-    label := tui.NewStaticLabel("Привет, TUI!").ColorizeForeground(tui.Cyan)
+	label := tui.NewStaticLabel("Привет, TUI!").WithStyle(tui.FrCyan)
 
-    btn := tui.NewButton("Выход", func() {
-        wnd.Quit()
-    })
+	btnQuit := tui.NewButton("Выход", func() {
+		wnd.Quit()
+	})
 
-    box := tui.NewVBox(label, btn)
-    wnd.SetContent(box)
+	v := 0
 
-    wnd.Run()
+	btnAdd := tui.NewButton("+", func() {
+		v++
+		label.SetText(strconv.Itoa(v))
+	}).WithStyle(tui.BgRed)
+
+	btnSub := tui.NewButton("-", func() {
+		if v > 0 {
+			v--
+			label.SetText(strconv.Itoa(v))
+		}
+	}).WithStyle(tui.BgBlue)
+
+	box := tui.NewVBox(label, tui.NewHBox(btnAdd, btnSub), btnQuit)
+	wnd.SetContent(box)
+
+	wnd.Run()
 }
 ```
 
-Этот код:
-- Устанавливает окну терминала заголовок «Моё приложение»(необязательно);
-- Создаёт виджеты `Label` и `Button`, и создаёт контейнер;
-- Устанавливает контейнер как содержимое окна;
-- И запускает рантайм tui-compose.
+Разбор кода:
+- Устанавливает окну терминала заголовок «Моё приложение»;
+- Создаёт текстовую метку и 3 кнопки;
+- Собирает UI из VBox и HBox;
+- Запускает приложение.
 
-Чтобы нажать на кнопку, используйте `Tab` для того чтобы переключить на неё фокус, и нажмите `Enter`.
-Приложение будет закрыто. Но tui-compose поддерживает мышь, так что можно использовать и её.
+Для навигации можно использовать Tab/Shift+Tab. На кнопки можно нажать мышью.
+
+**Посмотреть другие примеры можно [здесь](https://github.com/romanSPB15/tui-compose/tree/main/examples).**
